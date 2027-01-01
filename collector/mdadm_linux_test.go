@@ -86,6 +86,172 @@ func TestMdadmStats(t *testing.T) {
         node_md_blocks_synced{device="md7"} 7.813735424e+09
         node_md_blocks_synced{device="md8"} 1.6775552e+07
         node_md_blocks_synced{device="md9"} 0
+        # HELP node_md_component_bad_block_ranges Number of known bad block ranges on the component. A minimum for long lists, which the kernel truncates. 0 can also mean that the bad block log is disabled.
+        # TYPE node_md_component_bad_block_ranges gauge
+        node_md_component_bad_block_ranges{component="sdi",device="md1"} 0
+        node_md_component_bad_block_ranges{component="sdj",device="md1"} 2
+        # HELP node_md_component_bad_block_sectors Number of sectors in the known bad block ranges on the component. A minimum for long lists, which the kernel truncates. 0 can also mean that the bad block log is disabled.
+        # TYPE node_md_component_bad_block_sectors gauge
+        node_md_component_bad_block_sectors{component="sdi",device="md1"} 0
+        node_md_component_bad_block_sectors{component="sdj",device="md1"} 136
+        # HELP node_md_component_corrected_read_errors_total Approximate number of read errors that did not evict the component from the array.
+        # TYPE node_md_component_corrected_read_errors_total counter
+        node_md_component_corrected_read_errors_total{component="sdi",device="md1"} 0
+        node_md_component_corrected_read_errors_total{component="sdj",device="md1"} 3
+        # HELP node_md_component_state Indicates the state flags of the component.
+        # TYPE node_md_component_state gauge
+        node_md_component_state{component="sdaa",device="md5",state="blocked"} 0
+        node_md_component_state{component="sdaa",device="md5",state="faulty"} 0
+        node_md_component_state{component="sdaa",device="md5",state="in_sync"} 0
+        node_md_component_state{component="sdaa",device="md5",state="replacement"} 0
+        node_md_component_state{component="sdaa",device="md5",state="spare"} 1
+        node_md_component_state{component="sdaa",device="md5",state="want_replacement"} 0
+        node_md_component_state{component="sdaa",device="md5",state="write_error"} 0
+        node_md_component_state{component="sdaa",device="md5",state="write_mostly"} 0
+        node_md_component_state{component="sdg",device="md0",state="blocked"} 0
+        node_md_component_state{component="sdg",device="md0",state="faulty"} 0
+        node_md_component_state{component="sdg",device="md0",state="in_sync"} 1
+        node_md_component_state{component="sdg",device="md0",state="replacement"} 0
+        node_md_component_state{component="sdg",device="md0",state="spare"} 0
+        node_md_component_state{component="sdg",device="md0",state="want_replacement"} 0
+        node_md_component_state{component="sdg",device="md0",state="write_error"} 0
+        node_md_component_state{component="sdg",device="md0",state="write_mostly"} 0
+        node_md_component_state{component="sdh",device="md0",state="blocked"} 0
+        node_md_component_state{component="sdh",device="md0",state="faulty"} 0
+        node_md_component_state{component="sdh",device="md0",state="in_sync"} 1
+        node_md_component_state{component="sdh",device="md0",state="replacement"} 0
+        node_md_component_state{component="sdh",device="md0",state="spare"} 0
+        node_md_component_state{component="sdh",device="md0",state="want_replacement"} 0
+        node_md_component_state{component="sdh",device="md0",state="write_error"} 0
+        node_md_component_state{component="sdh",device="md0",state="write_mostly"} 0
+        node_md_component_state{component="sdi",device="md1",state="blocked"} 0
+        node_md_component_state{component="sdi",device="md1",state="faulty"} 0
+        node_md_component_state{component="sdi",device="md1",state="in_sync"} 1
+        node_md_component_state{component="sdi",device="md1",state="replacement"} 0
+        node_md_component_state{component="sdi",device="md1",state="spare"} 0
+        node_md_component_state{component="sdi",device="md1",state="want_replacement"} 0
+        node_md_component_state{component="sdi",device="md1",state="write_error"} 0
+        node_md_component_state{component="sdi",device="md1",state="write_mostly"} 0
+        node_md_component_state{component="sdj",device="md1",state="blocked"} 0
+        node_md_component_state{component="sdj",device="md1",state="faulty"} 0
+        node_md_component_state{component="sdj",device="md1",state="in_sync"} 1
+        node_md_component_state{component="sdj",device="md1",state="replacement"} 0
+        node_md_component_state{component="sdj",device="md1",state="spare"} 0
+        node_md_component_state{component="sdj",device="md1",state="want_replacement"} 0
+        node_md_component_state{component="sdj",device="md1",state="write_error"} 0
+        node_md_component_state{component="sdj",device="md1",state="write_mostly"} 1
+        node_md_component_state{component="sdk",device="md4",state="blocked"} 0
+        node_md_component_state{component="sdk",device="md4",state="faulty"} 0
+        node_md_component_state{component="sdk",device="md4",state="in_sync"} 1
+        node_md_component_state{component="sdk",device="md4",state="replacement"} 0
+        node_md_component_state{component="sdk",device="md4",state="spare"} 0
+        node_md_component_state{component="sdk",device="md4",state="want_replacement"} 0
+        node_md_component_state{component="sdk",device="md4",state="write_error"} 0
+        node_md_component_state{component="sdk",device="md4",state="write_mostly"} 0
+        node_md_component_state{component="sdl",device="md4",state="blocked"} 0
+        node_md_component_state{component="sdl",device="md4",state="faulty"} 0
+        node_md_component_state{component="sdl",device="md4",state="in_sync"} 1
+        node_md_component_state{component="sdl",device="md4",state="replacement"} 0
+        node_md_component_state{component="sdl",device="md4",state="spare"} 0
+        node_md_component_state{component="sdl",device="md4",state="want_replacement"} 0
+        node_md_component_state{component="sdl",device="md4",state="write_error"} 0
+        node_md_component_state{component="sdl",device="md4",state="write_mostly"} 0
+        node_md_component_state{component="sdm",device="md4",state="blocked"} 0
+        node_md_component_state{component="sdm",device="md4",state="faulty"} 0
+        node_md_component_state{component="sdm",device="md4",state="in_sync"} 1
+        node_md_component_state{component="sdm",device="md4",state="replacement"} 0
+        node_md_component_state{component="sdm",device="md4",state="spare"} 0
+        node_md_component_state{component="sdm",device="md4",state="want_replacement"} 0
+        node_md_component_state{component="sdm",device="md4",state="write_error"} 0
+        node_md_component_state{component="sdm",device="md4",state="write_mostly"} 0
+        node_md_component_state{component="sdn",device="md5",state="blocked"} 0
+        node_md_component_state{component="sdn",device="md5",state="faulty"} 0
+        node_md_component_state{component="sdn",device="md5",state="in_sync"} 1
+        node_md_component_state{component="sdn",device="md5",state="replacement"} 0
+        node_md_component_state{component="sdn",device="md5",state="spare"} 0
+        node_md_component_state{component="sdn",device="md5",state="want_replacement"} 0
+        node_md_component_state{component="sdn",device="md5",state="write_error"} 0
+        node_md_component_state{component="sdn",device="md5",state="write_mostly"} 0
+        node_md_component_state{component="sdo",device="md5",state="blocked"} 0
+        node_md_component_state{component="sdo",device="md5",state="faulty"} 0
+        node_md_component_state{component="sdo",device="md5",state="in_sync"} 1
+        node_md_component_state{component="sdo",device="md5",state="replacement"} 0
+        node_md_component_state{component="sdo",device="md5",state="spare"} 0
+        node_md_component_state{component="sdo",device="md5",state="want_replacement"} 0
+        node_md_component_state{component="sdo",device="md5",state="write_error"} 0
+        node_md_component_state{component="sdo",device="md5",state="write_mostly"} 0
+        node_md_component_state{component="sdp",device="md5",state="blocked"} 0
+        node_md_component_state{component="sdp",device="md5",state="faulty"} 1
+        node_md_component_state{component="sdp",device="md5",state="in_sync"} 0
+        node_md_component_state{component="sdp",device="md5",state="replacement"} 0
+        node_md_component_state{component="sdp",device="md5",state="spare"} 0
+        node_md_component_state{component="sdp",device="md5",state="want_replacement"} 0
+        node_md_component_state{component="sdp",device="md5",state="write_error"} 0
+        node_md_component_state{component="sdp",device="md5",state="write_mostly"} 0
+        node_md_component_state{component="sdq",device="md6",state="blocked"} 0
+        node_md_component_state{component="sdq",device="md6",state="faulty"} 0
+        node_md_component_state{component="sdq",device="md6",state="in_sync"} 1
+        node_md_component_state{component="sdq",device="md6",state="replacement"} 0
+        node_md_component_state{component="sdq",device="md6",state="spare"} 0
+        node_md_component_state{component="sdq",device="md6",state="want_replacement"} 0
+        node_md_component_state{component="sdq",device="md6",state="write_error"} 0
+        node_md_component_state{component="sdq",device="md6",state="write_mostly"} 0
+        node_md_component_state{component="sdr",device="md6",state="blocked"} 0
+        node_md_component_state{component="sdr",device="md6",state="faulty"} 0
+        node_md_component_state{component="sdr",device="md6",state="in_sync"} 1
+        node_md_component_state{component="sdr",device="md6",state="replacement"} 0
+        node_md_component_state{component="sdr",device="md6",state="spare"} 0
+        node_md_component_state{component="sdr",device="md6",state="want_replacement"} 0
+        node_md_component_state{component="sdr",device="md6",state="write_error"} 0
+        node_md_component_state{component="sdr",device="md6",state="write_mostly"} 0
+        node_md_component_state{component="sds",device="md6",state="blocked"} 0
+        node_md_component_state{component="sds",device="md6",state="faulty"} 0
+        node_md_component_state{component="sds",device="md6",state="in_sync"} 1
+        node_md_component_state{component="sds",device="md6",state="replacement"} 0
+        node_md_component_state{component="sds",device="md6",state="spare"} 0
+        node_md_component_state{component="sds",device="md6",state="want_replacement"} 0
+        node_md_component_state{component="sds",device="md6",state="write_error"} 0
+        node_md_component_state{component="sds",device="md6",state="write_mostly"} 0
+        node_md_component_state{component="sdt",device="md6",state="blocked"} 0
+        node_md_component_state{component="sdt",device="md6",state="faulty"} 0
+        node_md_component_state{component="sdt",device="md6",state="in_sync"} 0
+        node_md_component_state{component="sdt",device="md6",state="replacement"} 0
+        node_md_component_state{component="sdt",device="md6",state="spare"} 1
+        node_md_component_state{component="sdt",device="md6",state="want_replacement"} 0
+        node_md_component_state{component="sdt",device="md6",state="write_error"} 0
+        node_md_component_state{component="sdt",device="md6",state="write_mostly"} 0
+        node_md_component_state{component="sdu",device="md10",state="blocked"} 0
+        node_md_component_state{component="sdu",device="md10",state="faulty"} 0
+        node_md_component_state{component="sdu",device="md10",state="in_sync"} 1
+        node_md_component_state{component="sdu",device="md10",state="replacement"} 0
+        node_md_component_state{component="sdu",device="md10",state="spare"} 0
+        node_md_component_state{component="sdu",device="md10",state="want_replacement"} 0
+        node_md_component_state{component="sdu",device="md10",state="write_error"} 0
+        node_md_component_state{component="sdu",device="md10",state="write_mostly"} 0
+        node_md_component_state{component="sdv",device="md10",state="blocked"} 0
+        node_md_component_state{component="sdv",device="md10",state="faulty"} 0
+        node_md_component_state{component="sdv",device="md10",state="in_sync"} 1
+        node_md_component_state{component="sdv",device="md10",state="replacement"} 0
+        node_md_component_state{component="sdv",device="md10",state="spare"} 0
+        node_md_component_state{component="sdv",device="md10",state="want_replacement"} 0
+        node_md_component_state{component="sdv",device="md10",state="write_error"} 0
+        node_md_component_state{component="sdv",device="md10",state="write_mostly"} 0
+        node_md_component_state{component="sdw",device="md10",state="blocked"} 0
+        node_md_component_state{component="sdw",device="md10",state="faulty"} 0
+        node_md_component_state{component="sdw",device="md10",state="in_sync"} 1
+        node_md_component_state{component="sdw",device="md10",state="replacement"} 0
+        node_md_component_state{component="sdw",device="md10",state="spare"} 0
+        node_md_component_state{component="sdw",device="md10",state="want_replacement"} 0
+        node_md_component_state{component="sdw",device="md10",state="write_error"} 0
+        node_md_component_state{component="sdw",device="md10",state="write_mostly"} 0
+        node_md_component_state{component="sdx",device="md10",state="blocked"} 0
+        node_md_component_state{component="sdx",device="md10",state="faulty"} 0
+        node_md_component_state{component="sdx",device="md10",state="in_sync"} 1
+        node_md_component_state{component="sdx",device="md10",state="replacement"} 0
+        node_md_component_state{component="sdx",device="md10",state="spare"} 0
+        node_md_component_state{component="sdx",device="md10",state="want_replacement"} 0
+        node_md_component_state{component="sdx",device="md10",state="write_error"} 0
+        node_md_component_state{component="sdx",device="md10",state="write_mostly"} 0
         # HELP node_md_degraded Number of degraded disks on device.
         # TYPE node_md_degraded gauge
         node_md_degraded{device="md0"} 0
@@ -166,6 +332,26 @@ func TestMdadmStats(t *testing.T) {
         node_md_disks_required{device="md7"} 4
         node_md_disks_required{device="md8"} 2
         node_md_disks_required{device="md9"} 4
+        # HELP node_md_last_sync_action Indicates the last sync action of md-device, the one that produced node_md_mismatch_sectors.
+        # TYPE node_md_last_sync_action gauge
+        node_md_last_sync_action{action="check",device="md1"} 1
+        node_md_last_sync_action{action="frozen",device="md1"} 0
+        node_md_last_sync_action{action="idle",device="md1"} 0
+        node_md_last_sync_action{action="recover",device="md1"} 0
+        node_md_last_sync_action{action="repair",device="md1"} 0
+        node_md_last_sync_action{action="reshape",device="md1"} 0
+        node_md_last_sync_action{action="resync",device="md1"} 0
+        node_md_last_sync_action{action="check",device="md5"} 0
+        node_md_last_sync_action{action="frozen",device="md5"} 0
+        node_md_last_sync_action{action="idle",device="md5"} 0
+        node_md_last_sync_action{action="recover",device="md5"} 0
+        node_md_last_sync_action{action="repair",device="md5"} 1
+        node_md_last_sync_action{action="reshape",device="md5"} 0
+        node_md_last_sync_action{action="resync",device="md5"} 0
+        # HELP node_md_mismatch_sectors Number of mismatched sectors found by the last sync action. Restarts at 0 with each new scrub.
+        # TYPE node_md_mismatch_sectors gauge
+        node_md_mismatch_sectors{device="md1"} 0
+        node_md_mismatch_sectors{device="md5"} 128
         # HELP node_md_raid_disks Number of raid disks on device.
         # TYPE node_md_raid_disks gauge
         node_md_raid_disks{device="md0"} 2

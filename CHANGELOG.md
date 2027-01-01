@@ -1,5 +1,7 @@
 ## master / unreleased
 
+* [ENHANCEMENT] mdadm: Add metrics for scrub mismatches, the last sync action, and the read errors, bad blocks and state of each disk
+
 ## 1.13.1 / 2026-11-19
 
 * [BUGFIX] btrfs: Fix device_unused_bytes wrapping around during shrink #3827

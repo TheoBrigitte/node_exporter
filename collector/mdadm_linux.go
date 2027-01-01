@@ -20,6 +20,7 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
+	"strings"
 
 	"github.com/prometheus/procfs/sysfs"
 
@@ -117,6 +118,57 @@ var (
 		[]string{"device"},
 		nil,
 	)
+
+	mdraidMismatchSectorsDesc = prometheus.NewDesc(
+		prometheus.BuildFQName(namespace, "md", "mismatch_sectors"),
+		"Number of mismatched sectors found by the last sync action. Restarts at 0 with each new scrub.",
+		[]string{"device"},
+		nil,
+	)
+
+	mdraidLastSyncActionDesc = prometheus.NewDesc(
+		prometheus.BuildFQName(namespace, "md", "last_sync_action"),
+		"Indicates the last sync action of md-device, the one that produced node_md_mismatch_sectors.",
+		[]string{"device", "action"},
+		nil,
+	)
+
+	mdraidComponentCorrectedReadErrorsDesc = prometheus.NewDesc(
+		prometheus.BuildFQName(namespace, "md", "component_corrected_read_errors_total"),
+		"Approximate number of read errors that did not evict the component from the array.",
+		[]string{"device", "component"},
+		nil,
+	)
+
+	mdraidComponentBadBlockRangesDesc = prometheus.NewDesc(
+		prometheus.BuildFQName(namespace, "md", "component_bad_block_ranges"),
+		"Number of known bad block ranges on the component. A minimum for long lists, which the kernel truncates. 0 can also mean that the bad block log is disabled.",
+		[]string{"device", "component"},
+		nil,
+	)
+
+	mdraidComponentBadBlockSectorsDesc = prometheus.NewDesc(
+		prometheus.BuildFQName(namespace, "md", "component_bad_block_sectors"),
+		"Number of sectors in the known bad block ranges on the component. A minimum for long lists, which the kernel truncates. 0 can also mean that the bad block log is disabled.",
+		[]string{"device", "component"},
+		nil,
+	)
+
+	mdraidComponentStateDesc = prometheus.NewDesc(
+		prometheus.BuildFQName(namespace, "md", "component_state"),
+		"Indicates the state flags of the component.",
+		[]string{"device", "component", "state"},
+		nil,
+	)
+
+	// Sync actions that the kernel reports in last_sync_action.
+	mdraidSyncActions = []string{"resync", "recover", "check", "repair", "reshape", "frozen", "idle"}
+
+	// Component state flags to export. The kernel documentation spells write_mostly as
+	// writemostly, but the state file contains write_mostly.
+	mdraidComponentStates = []string{
+		"faulty", "in_sync", "write_mostly", "blocked", "spare", "write_error", "want_replacement", "replacement",
+	}
 )
 
 func (c *mdadmCollector) Update(ch chan<- prometheus.Metric) error {
@@ -247,7 +299,78 @@ func (c *mdadmCollector) Update(ch chan<- prometheus.Metric) error {
 			float64(mdraid.DegradedDisks),
 			mdraid.Device,
 		)
+		if mdraid.MismatchCount != nil {
+			ch <- prometheus.MustNewConstMetric(
+				mdraidMismatchSectorsDesc,
+				prometheus.GaugeValue,
+				float64(*mdraid.MismatchCount),
+				mdraid.Device,
+			)
+		}
+		if mdraid.LastSyncAction != "" {
+			actionVals := map[string]float64{mdraid.LastSyncAction: 1}
+			for _, action := range mdraidSyncActions {
+				ch <- prometheus.MustNewConstMetric(
+					mdraidLastSyncActionDesc,
+					prometheus.GaugeValue,
+					actionVals[action],
+					mdraid.Device,
+					action,
+				)
+			}
+		}
+		for _, component := range mdraid.Components {
+			updateMdraidComponent(ch, mdraid.Device, component)
+		}
 	}
 
 	return nil
+}
+
+func updateMdraidComponent(ch chan<- prometheus.Metric, device string, component sysfs.MdraidComponent) {
+	stateVals := make(map[string]float64)
+	for flag := range strings.SplitSeq(component.State, ",") {
+		stateVals[flag] = 1
+	}
+	for _, state := range mdraidComponentStates {
+		ch <- prometheus.MustNewConstMetric(
+			mdraidComponentStateDesc,
+			prometheus.GaugeValue,
+			stateVals[state],
+			device,
+			component.Device,
+			state,
+		)
+	}
+
+	if component.Errors != nil {
+		ch <- prometheus.MustNewConstMetric(
+			mdraidComponentCorrectedReadErrorsDesc,
+			prometheus.CounterValue,
+			float64(*component.Errors),
+			device,
+			component.Device,
+		)
+	}
+
+	if component.BadBlocks != nil {
+		var sectors uint64
+		for _, badBlock := range component.BadBlocks {
+			sectors += badBlock.Length
+		}
+		ch <- prometheus.MustNewConstMetric(
+			mdraidComponentBadBlockRangesDesc,
+			prometheus.GaugeValue,
+			float64(len(component.BadBlocks)),
+			device,
+			component.Device,
+		)
+		ch <- prometheus.MustNewConstMetric(
+			mdraidComponentBadBlockSectorsDesc,
+			prometheus.GaugeValue,
+			float64(sectors),
+			device,
+			component.Device,
+		)
+	}
 }
