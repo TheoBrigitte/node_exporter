@@ -244,10 +244,6 @@ Mode: 644
 Directory: sys/block/md1/md/dev-sdi
 Mode: 755
 # ttar - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-Path: sys/block/md1/md/dev-sdi/bad_blocks
-Lines: 0
-Mode: 644
-# ttar - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 Path: sys/block/md1/md/dev-sdi/errors
 Lines: 1
 0
@@ -260,12 +256,6 @@ Mode: 644
 # ttar - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 Directory: sys/block/md1/md/dev-sdj
 Mode: 755
-# ttar - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-Path: sys/block/md1/md/dev-sdj/bad_blocks
-Lines: 2
-123456 8
-987654320 128
-Mode: 644
 # ttar - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 Path: sys/block/md1/md/dev-sdj/errors
 Lines: 1

@@ -1,6 +1,6 @@
 ## master / unreleased
 
-* [ENHANCEMENT] mdadm: Add metrics for scrub mismatches, the last sync action, and the read errors, bad blocks and state of each disk
+* [ENHANCEMENT] mdadm: Add metrics for scrub mismatches, the last sync action, and the read errors and state of each disk
 
 ## 1.13.1 / 2026-11-19
 

@@ -140,20 +140,6 @@ var (
 		nil,
 	)
 
-	mdraidComponentBadBlockRangesDesc = prometheus.NewDesc(
-		prometheus.BuildFQName(namespace, "md", "component_bad_block_ranges"),
-		"Number of known bad block ranges on the component. A minimum for long lists, which the kernel truncates. 0 can also mean that the bad block log is disabled.",
-		[]string{"device", "component"},
-		nil,
-	)
-
-	mdraidComponentBadBlockSectorsDesc = prometheus.NewDesc(
-		prometheus.BuildFQName(namespace, "md", "component_bad_block_sectors"),
-		"Number of sectors in the known bad block ranges on the component. A minimum for long lists, which the kernel truncates. 0 can also mean that the bad block log is disabled.",
-		[]string{"device", "component"},
-		nil,
-	)
-
 	mdraidComponentStateDesc = prometheus.NewDesc(
 		prometheus.BuildFQName(namespace, "md", "component_state"),
 		"Indicates the state flags of the component.",
@@ -348,27 +334,6 @@ func updateMdraidComponent(ch chan<- prometheus.Metric, device string, component
 			mdraidComponentCorrectedReadErrorsDesc,
 			prometheus.CounterValue,
 			float64(*component.Errors),
-			device,
-			component.Device,
-		)
-	}
-
-	if component.BadBlocks != nil {
-		var sectors uint64
-		for _, badBlock := range component.BadBlocks {
-			sectors += badBlock.Length
-		}
-		ch <- prometheus.MustNewConstMetric(
-			mdraidComponentBadBlockRangesDesc,
-			prometheus.GaugeValue,
-			float64(len(component.BadBlocks)),
-			device,
-			component.Device,
-		)
-		ch <- prometheus.MustNewConstMetric(
-			mdraidComponentBadBlockSectorsDesc,
-			prometheus.GaugeValue,
-			float64(sectors),
 			device,
 			component.Device,
 		)

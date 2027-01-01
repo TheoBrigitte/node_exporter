@@ -1,7 +1,7 @@
 cyphar.com/go-pathrs v0.2.2 h1:y9w7hxbkr3zEL78Fjzeg4HEhs2xNy+fbwHiHGJJY2Xo=
 cyphar.com/go-pathrs v0.2.2/go.mod h1:y8f1EMG7r+hCuFf/rXsKqMJrJAUoADZGNh5/vZPKcGc=
-github.com/TheoBrigitte/procfs v0.0.0-20270101144632-08e7b011f73e h1:rYk88bMCHufph6d+kOhe6+oKqa99/utpkR+dM3ftIKs=
-github.com/TheoBrigitte/procfs v0.0.0-20270101144632-08e7b011f73e/go.mod h1:vpRVPtcZltuKaibi3k792cJEhWq5hZnTDiz57RitsiI=
+github.com/TheoBrigitte/procfs v0.0.0-20270101181051-6a262b78f6e5 h1:mZVg83OV5WGdarJufVTGzEyo4n78kmw4hYe1oIXuK1w=
+github.com/TheoBrigitte/procfs v0.0.0-20270101181051-6a262b78f6e5/go.mod h1:vpRVPtcZltuKaibi3k792cJEhWq5hZnTDiz57RitsiI=
 github.com/alecthomas/kingpin/v2 v2.4.0 h1:f48lwail6p8zpO1bC4TxtqACaGqHYA22qkHjHpqDjYY=
 github.com/alecthomas/kingpin/v2 v2.4.0/go.mod h1:0gyi0zQnjuFk8xrkNKamJoyUo382HRL7ATRpFZCw6tE=
 github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b h1:mimo19zliBX/vSQ6PWWSL9lK8qwHozUj03+zLoEB8O0=

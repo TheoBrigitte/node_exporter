@@ -63,4 +63,4 @@ require (
 	google.golang.org/protobuf v1.36.12 // indirect
 )
 
-replace github.com/prometheus/procfs => github.com/TheoBrigitte/procfs v0.0.0-20270101144632-08e7b011f73e
+replace github.com/prometheus/procfs => github.com/TheoBrigitte/procfs v0.0.0-20270101181051-6a262b78f6e5

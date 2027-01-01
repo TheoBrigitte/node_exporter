@@ -86,14 +86,6 @@ func TestMdadmStats(t *testing.T) {
         node_md_blocks_synced{device="md7"} 7.813735424e+09
         node_md_blocks_synced{device="md8"} 1.6775552e+07
         node_md_blocks_synced{device="md9"} 0
-        # HELP node_md_component_bad_block_ranges Number of known bad block ranges on the component. A minimum for long lists, which the kernel truncates. 0 can also mean that the bad block log is disabled.
-        # TYPE node_md_component_bad_block_ranges gauge
-        node_md_component_bad_block_ranges{component="sdi",device="md1"} 0
-        node_md_component_bad_block_ranges{component="sdj",device="md1"} 2
-        # HELP node_md_component_bad_block_sectors Number of sectors in the known bad block ranges on the component. A minimum for long lists, which the kernel truncates. 0 can also mean that the bad block log is disabled.
-        # TYPE node_md_component_bad_block_sectors gauge
-        node_md_component_bad_block_sectors{component="sdi",device="md1"} 0
-        node_md_component_bad_block_sectors{component="sdj",device="md1"} 136
         # HELP node_md_component_corrected_read_errors_total Approximate number of read errors that did not evict the component from the array.
         # TYPE node_md_component_corrected_read_errors_total counter
         node_md_component_corrected_read_errors_total{component="sdi",device="md1"} 0
